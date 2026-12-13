@@ -196,44 +196,91 @@
             <div>
                 <div class="home-pub">
                     <h2>Skills &amp; Technologies</h2>
-                    <div class="skills-grid">
+                    <style>
+                        .skills-grid.skills-detailed { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+                        .skills-detailed h3 { margin: 0 0 0.6rem 0; font-size: 1.05rem; }
+                        .skills-detailed ul.skill-list { list-style: none; padding: 0; margin: 0; font-size: 0.92rem; line-height: 1.45; }
+                        .skills-detailed ul.skill-list li { margin: 0 0 0.6rem 0; padding: 0; }
+                        .skills-detailed .lead { font-weight: bold; }
+                        .skills-detailed .metric { font-weight: bold; white-space: nowrap; }
+                        .skills-detailed .src { font-size: 0.85em; white-space: nowrap; }
+                        .skills-detailed .stack { margin: 0.6rem 0 0 0; padding-top: 0.5rem; border-top: 1px dashed var(--border-color); font-size: 0.82rem; opacity: 0.8; }
+                        .skills-footer { margin: 1.25rem 0 0 0; font-size: 0.9rem; text-align: center; }
+                    </style>
+                    <div class="skills-grid skills-detailed">
+
                         <div class="skill-item">
-                            <h3 style="margin: 0 0 0.5rem 0; font-size: 1.05rem;"> Machine Learning
-                            </h3>
-                            <ul
-                                style="list-style-type: disc; text-align: left; padding-left: 1.25rem; margin: 0; font-size: 0.95rem; line-height: 1.5;">
-                                <li>Deep learning</li>
-                                <li>Computer vision pipelines</li>
-                                <li>Image segmentation</li>
-                                <li>Predictive modeling</li>
+                            <h3>Machine Learning &amp; Computer Vision</h3>
+                            <ul class="skill-list">
+                                <li><span class="lead">Deep learning:</span> CNN with transfer learning classifies
+                                    marker-free melanoma cells at <span class="metric">99.6% accuracy</span>
+                                    (5-fold CV, 1k+ single-cell images, 10+ blood donors), interpreted with SHAP.
+                                    <a class="src" href="https://doi.org/10.26434/chemrxiv-2025-z6k68-v2" target="_blank" rel="noopener">[ChemRxiv 2025]</a></li>
+                                <li><span class="lead">Cell tracking:</span> OpenCV pipeline that tracks and counts
+                                    moving cells, cutting manual analysis time <span class="metric">8&times;</span>.
+                                    <a class="src" href="https://github.com/bschelske/COUNT" target="_blank" rel="noopener">[COUNT]</a></li>
+                                <li><span class="lead">Predictive QC:</span> Random forest on impedance (EIS) spectra
+                                    predicts which microfluidic devices will perform before an experiment is run.
+                                    <a class="src" href="https://github.com/bschelske/EIS" target="_blank" rel="noopener">[GitHub]</a></li>
                             </ul>
+                            <p class="stack">PyTorch &middot; TensorFlow/Keras &middot; scikit-learn &middot; OpenCV &middot; SHAP &middot; SMOTE</p>
                         </div>
 
                         <div class="skill-item">
-                            <h3 style="margin: 0 0 0.5rem 0; font-size: 1.05rem;">Instrumentation &amp;
-                                R&amp;D</h3>
-                            <ul
-                                style="list-style-type: disc; text-align: left; padding-left: 1.25rem; margin: 0; font-size: 0.95rem; line-height: 1.5;">
-                                <li>Cleanroom microfabrication</li>
-                                <li>Photolithography</li>
-                                <li>Microfluidics &amp; design</li>
-                                <li>Hardware-software automation</li>
+                            <h3>Analytical &amp; Single-Cell Chemistry</h3>
+                            <ul class="skill-list">
+                                <li><span class="lead">Assay development:</span> Single-cell secreted protease
+                                    assay linking cell-to-cell heterogeneity to invasive potential; first-author,
+                                    <span class="metric">journal cover</span>.
+                                    <a class="src" href="https://doi.org/10.1016/j.aca.2025.344663" target="_blank" rel="noopener">[Anal. Chim. Acta 2025]</a></li>
+                                <li><span class="lead">Label-free isolation:</span> Dielectrophoretic capture,
+                                    isolation, and electrical lysis of individual breast cancer cells to measure
+                                    enzyme variability.
+                                    <a class="src" href="https://doi.org/10.1021/acs.analchem.3c00078" target="_blank" rel="noopener">[Anal. Chem. 2023]</a></li>
+                                <li><span class="lead">Rare-cell analysis:</span> Isolated melanoma cells from
+                                    peripheral blood for downstream ML classification.</li>
                             </ul>
+                            <p class="stack">Fluorescence microscopy &middot; EIS &middot; SPME-GC/MS &middot; Fluorogenic assays &middot; BSL-2 cell culture</p>
                         </div>
 
                         <div class="skill-item">
-                            <h3 style="margin: 0 0 0.5rem 0; font-size: 1.05rem;">Analytical Chemistry
-                            </h3>
-                            <ul
-                                style="list-style-type: disc; text-align: left; padding-left: 1.25rem; margin: 0; font-size: 0.95rem; line-height: 1.5;">
-                                <li>Single-cell assay design</li>
-                                <li>Electrochemistry</li>
-                                <li>Quantitative method validation</li>
-                                <li>Data analysis</li>
+                            <h3>Microfabrication &amp; Microfluidics</h3>
+                            <ul class="skill-list">
+                                <li><span class="lead">Design to device:</span> Drew masks in AutoCAD and fabricated
+                                    chips in the cleanroom: photolithography, wafer development, wet etching, and
+                                    PDMS soft lithography.</li>
+                                <li><span class="lead">Simulation-guided design:</span> COMSOL models set device
+                                    geometry and experimental parameters before fabrication.</li>
+                                <li><span class="lead">Device optimization:</span> Contributed device improvements
+                                    for parallel single-cell capture and lysis.
+                                    <a class="src" href="https://doi.org/10.1021/acs.analchem.3c00078" target="_blank" rel="noopener">[Anal. Chem. 2023]</a></li>
                             </ul>
+                            <p class="stack">AutoCAD &middot; COMSOL &middot; Photolithography &middot; PDMS &middot; Plasma treatment</p>
+                        </div>
+
+                        <div class="skill-item">
+                            <h3>Lab Automation &amp; Software</h3>
+                            <ul class="skill-list">
+                                <li><span class="lead">Pump control:</span> Multithreaded Python GUI drives syringe
+                                    pumps over USB serial, replacing manual pipetting to collect ML training data.
+                                    <a class="src" href="https://github.com/bschelske/get_pumped" target="_blank" rel="noopener">[Get Pumped]</a></li>
+                                <li><span class="lead">Microscope automation:</span> Rust CLI generates stage paths
+                                    as XML for Nikon NIS-Elements.
+                                    <a class="src" href="https://github.com/bschelske/stage_movement_xml" target="_blank" rel="noopener">[SlideStride]</a></li>
+                                <li><span class="lead">Public tools:</span> Built and maintain the
+                                    <a href="https://www.credit-role-generator.app/" target="_blank" rel="noopener">CRediT Role Generator</a>
+                                    (<span class="metric">~50 users/month</span>) and
+                                    <a href="/DAFT/" target="_blank">DAFT</a>.</li>
+                            </ul>
+                            <p class="stack">Python &middot; Rust &middot; MATLAB &middot; SQL &middot; React &middot; ImageJ macros &middot; LabVIEW</p>
                         </div>
 
                     </div>
+                    <p class="skills-footer">
+                        Also: taught <strong>990 students</strong> across 8 chemistry courses &middot;
+                        mentored <strong>6 undergraduate researchers</strong> &middot;
+                        more on the <a href="/tools/">Tools</a> page and <a href="/cv/">CV</a>
+                    </p>
                 </div>
                 <div class="home-pub">
                     <div class="card">
